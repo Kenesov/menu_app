@@ -19,10 +19,7 @@ public class SecondActivity extends AppCompatActivity {
     private TextView txtFoodNameDetail;
     private TextView txtFoodTypeDetail;
     private TextView txtPriceDetail;
-    private TextView txtQuantityDetail;
     private FrameLayout btnBack;
-    private FrameLayout btnMinusDetail;
-    private FrameLayout btnPlusDetail;
 
     private int quantity = 1;
     private double foodPrice;
@@ -48,10 +45,7 @@ public class SecondActivity extends AppCompatActivity {
         txtFoodNameDetail = findViewById(R.id.txt_food_name_detail);
         txtFoodTypeDetail = findViewById(R.id.txt_food_type_detail);
         txtPriceDetail = findViewById(R.id.txt_price_detail);
-        txtQuantityDetail = findViewById(R.id.txt_quantity_detail);
         btnBack = findViewById(R.id.btn_back);
-        btnMinusDetail = findViewById(R.id.btn_minus_detail);
-        btnPlusDetail = findViewById(R.id.btn_plus_detail);
     }
 
     private void getIntentData() {
@@ -69,16 +63,6 @@ public class SecondActivity extends AppCompatActivity {
     private void setupClickListeners() {
         btnBack.setOnClickListener(v -> finish());
 
-        btnPlusDetail.setOnClickListener(v -> {
-            quantity++;
-            txtQuantityDetail.setText(String.valueOf(quantity));
-        });
 
-        btnMinusDetail.setOnClickListener(v -> {
-            if (quantity > 1) {
-                quantity--;
-                txtQuantityDetail.setText(String.valueOf(quantity));
-            }
-        });
     }
 }
